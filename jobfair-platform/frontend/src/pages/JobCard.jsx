@@ -20,15 +20,15 @@ export default function JobCard() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/job-cards/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      );
+  `${import.meta.env.VITE_API_URL}/api/job-cards/register`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(formData),
+  }
+);
 
       const result = await response.json();
 
