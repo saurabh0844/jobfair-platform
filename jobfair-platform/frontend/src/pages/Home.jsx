@@ -19,6 +19,7 @@ export default function Home() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/signup" className="btn !px-7 !py-3 text-base">Sign up as organizer</Link>
           <Link to="/login" className="btn-outline !px-7 !py-3 text-base">Organizer login</Link>
+          
         </div>
       </section>
 

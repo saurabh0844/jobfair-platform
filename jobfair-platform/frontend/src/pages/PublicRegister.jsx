@@ -13,6 +13,7 @@ const CONFIG = {
       ["Contact Person", "contactPerson"],
       ["Mobile", "mobile", "tel", { pattern: "[0-9]{10}", maxLength: 10, placeholder: "10 digit number" }],
       ["Email", "email", "email"],
+      ["Password", "password", "password", { minLength: 6, placeholder: "Minimum 6 characters" }],
       ["Industry", "industry", "text", { placeholder: "IT & Software" }],
       ["Job Roles", "jobRoles", "text", { placeholder: "Developer, Tester, Accountant" }],
       ["Vacancies", "vacancies", "number", { min: 1 }],

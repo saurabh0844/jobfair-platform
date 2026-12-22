@@ -12,10 +12,29 @@ export default function Dashboard() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-3xl font-bold">My job fairs</h1>
-        <Link to="/dashboard/create" className="btn !px-8 !py-4 text-lg">Create JobFair</Link>
-      </div>
+      
+<div className="flex flex-wrap items-center justify-between gap-4">
+  <h1 className="font-display text-3xl font-bold">
+    My job fairs
+  </h1>
+
+  <div className="flex flex-wrap gap-3">
+    <Link
+      to="/job-card"
+      className="btn-outline !px-8 !py-4 text-lg"
+    >
+      Job Card
+    </Link>
+
+    <Link
+      to="/dashboard/create"
+      className="btn !px-8 !py-4 text-lg"
+    >
+      Create JobFair
+    </Link>
+  </div>
+</div>
+
 
       {error && <p className="mt-6 text-red-600">{error}</p>}
       {!fairs && !error && <p className="mt-6 text-slate-500">Loading...</p>}

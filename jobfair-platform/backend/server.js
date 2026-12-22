@@ -4,6 +4,9 @@ import cors from "cors";
 import mongoose from "mongoose";
 import organizerRoutes from "./routes/organizer.js";
 import jobfairRoutes from "./routes/jobfairs.js";
+import jobCardRoutes from "./routes/jobCards.js";
+import studentDashboardRoutes from "./routes/studentDashboard.js";
+import vacancyRoutes from "./routes/vacancies.js";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(",") : true }));
@@ -11,6 +14,9 @@ app.use(express.json());
 
 app.get("/", (req, res) => res.json({ ok: true, name: "Job Fair API" }));
 app.use("/api/organizer", organizerRoutes);
+app.use("/api/job-cards", jobCardRoutes);
+app.use("/api/vacancies", vacancyRoutes);
+app.use("/api/student-dashboard", studentDashboardRoutes);
 app.use("/api", jobfairRoutes);
 
 app.use((req, res) => res.status(404).json({ error: "Route not found" }));

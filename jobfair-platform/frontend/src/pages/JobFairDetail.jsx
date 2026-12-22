@@ -55,6 +55,12 @@ export default function JobFairDetail() {
     <>
       <Link to="/dashboard" className="text-sm text-slate-500 hover:text-brand">← My job fairs</Link>
       <h1 className="font-display mt-2 text-3xl font-bold">{j.name}</h1>
+       <Link
+  to={`/dashboard/jobfair/${id}/stalls`}
+  className="btn mt-4 inline-block"
+>
+  Manage Stalls
+</Link>
       <p className="mt-1 text-sm text-slate-500">{fmtDate(j.date)} · {j.venue}, {j.city}</p>
       {j.description && <p className="mt-3 max-w-2xl text-slate-700">{j.description}</p>}
 

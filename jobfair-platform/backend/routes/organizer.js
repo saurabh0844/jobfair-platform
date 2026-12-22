@@ -2,6 +2,7 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import Organizer from "../models/Organizer.js";
+import { appendToExcel } from "../utils/excelWriter.js";
 
 const router = Router();
 const token = (o) => jwt.sign({ id: o._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
@@ -17,8 +18,23 @@ router.post("/signup", async (req, res) => {
   if (password.length < 6) return res.status(400).json({ error: "Password must be at least 6 characters" });
   if (await Organizer.findOne({ email })) return res.status(409).json({ error: "Email already registered" });
 
-  const organizer = await Organizer.create({ name, email, password: await bcrypt.hash(password, 10) });
-  res.status(201).json({ token: token(organizer), organizer: pub(organizer) });
+ const organizer = await Organizer.create({
+  name,
+  email,
+  password: await bcrypt.hash(password, 10),
+});
+
+await appendToExcel("Organizers", {
+  "Record ID": organizer._id.toString(),
+  "Name": organizer.name,
+  "Email": organizer.email,
+  "Created At": organizer.createdAt,
+});
+
+res.status(201).json({
+  token: token(organizer),
+  organizer: pub(organizer),
+});
 });
 
 // POST /api/organizer/signin
