@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { api } from "../api.js";
 import { useNavigate } from "react-router-dom";
 
 export default function JobCard() {
@@ -19,22 +20,11 @@ export default function JobCard() {
     const formData = Object.fromEntries(new FormData(e.target));
 
     try {
-      const response = await fetch(
-  `${import.meta.env.VITE_API_URL}/api/job-cards/register`,
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(formData),
-  }
-);
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.error || "Registration failed");
-      }
+      const result = await api("/api/job-cards/register", {
+  method: "POST",
+  body: formData,
+});
+      
 
       if (!result.emailSent) {
         setMessage(
