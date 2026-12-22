@@ -14,7 +14,7 @@ app.use(express.json());
 
 app.get("/", (req, res) => res.json({ ok: true, name: "Job Fair API" }));
 app.use("/api/organizer", organizerRoutes);
-app.use("/api/job-cards", jobCardRoutes);
+app.use("/api/job-cards", jobCardsRoutes);
 app.use("/api/vacancies", vacancyRoutes);
 app.use("/api/student-dashboard", studentDashboardRoutes);
 app.use("/api", jobfairRoutes);
