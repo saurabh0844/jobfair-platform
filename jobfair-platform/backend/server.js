@@ -4,7 +4,7 @@ import cors from "cors";
 import mongoose from "mongoose";
 import organizerRoutes from "./routes/organizer.js";
 import jobfairRoutes from "./routes/jobfairs.js";
-import jobCardRoutes from "./routes/jobCards.js";
+import jobCardsRoutes from "./routes/JobCards.js";
 import studentDashboardRoutes from "./routes/studentDashboard.js";
 import vacancyRoutes from "./routes/vacancies.js";
 
